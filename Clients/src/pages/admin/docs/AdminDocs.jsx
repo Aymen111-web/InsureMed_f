@@ -7,6 +7,7 @@ import {
   FiCheckCircle,
   FiCreditCard,
   FiFileText,
+  FiHelpCircle,
   FiInfo,
   FiSearch,
   FiShield,
