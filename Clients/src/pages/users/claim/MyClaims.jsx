@@ -23,7 +23,7 @@ import {
   Eye,
   ChevronLeft,
   ChevronRight,
-  DollarSign,
+  Banknote,
 } from "lucide-react";
 import {
   Select,
@@ -139,8 +139,8 @@ export default function MyClaims() {
           />
           <StatCard
             title="Total Value"
-            value={`$${stats.totalAmount.toLocaleString()}`}
-            icon={<DollarSign className="h-5 w-5" />}
+            value={`ETB ${stats.totalAmount.toLocaleString()}`}
+            icon={<Banknote className="h-5 w-5" />}
           />
         </div>
 
@@ -218,7 +218,7 @@ export default function MyClaims() {
                       {claim.claimType}
                     </TableCell>
                     <TableCell className="text-right text-sm font-semibold tabular-nums text-slate-900">
-                      ${claim.amount?.toLocaleString()}
+                      ETB {claim.amount?.toLocaleString()}
                     </TableCell>
                     <TableCell className="text-center">
                       <StatusBadge status={claim.status} />

@@ -165,7 +165,7 @@ export const globalSearch = async (req, res) => {
         id: c._id,
         category: "Claims",
         title: `Claim: ${c.claimId}`,
-        subtitle: `Amount: $${c.amount}`,
+        subtitle: `Amount: ETB ${c.amount}`,
         badge: c.status,
         link: `/admin/all-claims`,
       })),
@@ -175,7 +175,7 @@ export const globalSearch = async (req, res) => {
         category: "Insurance Plans",
         title: pl.name, // Changed from pl.planName
         subtitle: `${pl.category} | ${pl.planType}`,
-        badge: `$${pl.premium}`, // Changed from pl.basePrice
+        badge: `ETB ${pl.premium}`, // Changed from pl.basePrice
         link: `admin/all-plans`,
       })),
     ];

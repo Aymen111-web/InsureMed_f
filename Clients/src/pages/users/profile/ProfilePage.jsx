@@ -36,11 +36,12 @@ const formatMemberSince = (createdAt) => {
     : date.toLocaleDateString(undefined, { month: "short", year: "numeric" });
 };
 
-const formatCurrency = (amount, currency = "USD") => {
-  if (amount == null || Number.isNaN(Number(amount))) return "$0";
+const formatCurrency = (amount, currency = "ETB") => {
+  if (amount == null || Number.isNaN(Number(amount))) return "ETB 0";
+  const resolvedCurrency = !currency || currency === "USD" ? "ETB" : currency;
   return new Intl.NumberFormat(undefined, {
     style: "currency",
-    currency,
+    currency: resolvedCurrency,
     maximumFractionDigits: 0,
   }).format(Number(amount));
 };

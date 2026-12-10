@@ -13,7 +13,7 @@ const insurancePlanSchema = new mongoose.Schema(
     deductible: { type: Number, default: 500 }, // Added: Deductible amount
 
     // CURRENCY
-    currency: { type: String, default: "USD" },
+    currency: { type: String, default: "ETB" },
 
     // FREQUENCY
     premiumFrequency: {

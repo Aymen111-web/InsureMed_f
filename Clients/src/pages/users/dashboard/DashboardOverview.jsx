@@ -5,7 +5,7 @@ import {
   Tooltip, XAxis, YAxis,
 } from "recharts";
 import {
-  FiArrowUpRight, FiBell, FiClock, FiDollarSign, FiFileText, FiShield,
+  FiArrowUpRight, FiBell, FiClock, FiCreditCard, FiFileText, FiShield,
 } from "react-icons/fi";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ const EMPTY_DASHBOARD = {
 };
 
 const currency = (value) => new Intl.NumberFormat(undefined, {
-  style: "currency", currency: "USD", maximumFractionDigits: 0,
+  style: "currency", currency: "ETB", maximumFractionDigits: 0,
 }).format(Number(value) || 0);
 
 const date = (value) => {
@@ -102,7 +102,7 @@ export default function DashboardOverview() {
   const statCards = [
     { label: "Active policies", value: loading ? "—" : stats.activePolicies, note: "Across your coverage", icon: FiShield, color: "blue" },
     { label: "Pending claims", value: loading ? "—" : stats.pendingClaims, note: loading ? "Loading claim totals" : `${stats.approvedClaims} approved`, icon: FiFileText, color: "violet" },
-    { label: "Total coverage", value: loading ? "—" : currency(stats.totalCoverage), note: "Current insured value", icon: FiDollarSign, color: "emerald" },
+    { label: "Total coverage", value: loading ? "—" : currency(stats.totalCoverage), note: "Current insured value", icon: FiShield, color: "emerald" },
     { label: "Next payment", value: loading ? "—" : (stats.nextPayment?.amount ? currency(stats.nextPayment.amount) : "—"), note: stats.nextPayment?.dueDate ? `Due ${date(stats.nextPayment.dueDate)}` : "No payment due", icon: FiClock, color: "amber" },
   ];
   const colorClasses = { blue: "bg-blue-50 text-blue-600", violet: "bg-violet-50 text-violet-600", amber: "bg-amber-50 text-amber-600", emerald: "bg-emerald-50 text-emerald-600" };
@@ -149,7 +149,7 @@ export default function DashboardOverview() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card><CardHeader><CardTitle className="flex items-center gap-2"><FiDollarSign className="text-emerald-600" /> Recent payments</CardTitle></CardHeader><CardContent className="space-y-3">{loading ? <p className="text-sm text-slate-500">Loading payments…</p> : dashboard.recentPayments.length === 0 ? <p className="text-sm text-slate-500">No payment history is available.</p> : dashboard.recentPayments.map((payment) => <div key={payment._id || payment.id} className="flex items-center justify-between border-b border-slate-100 pb-3"><div><p className="font-medium">{payment.description || payment.policyNumber || "Premium payment"}</p><p className="text-sm text-slate-500">{date(payment.paidAt || payment.createdAt)}</p></div><div className="text-right"><p className="font-semibold">{currency(payment.amount)}</p><StatusBadge status={payment.status} /></div></div>)}</CardContent></Card>
+        <Card><CardHeader><CardTitle className="flex items-center gap-2"><FiCreditCard className="text-emerald-600" /> Recent payments</CardTitle></CardHeader><CardContent className="space-y-3">{loading ? <p className="text-sm text-slate-500">Loading payments…</p> : dashboard.recentPayments.length === 0 ? <p className="text-sm text-slate-500">No payment history is available.</p> : dashboard.recentPayments.map((payment) => <div key={payment._id || payment.id} className="flex items-center justify-between border-b border-slate-100 pb-3"><div><p className="font-medium">{payment.description || payment.policyNumber || "Premium payment"}</p><p className="text-sm text-slate-500">{date(payment.paidAt || payment.createdAt)}</p></div><div className="text-right"><p className="font-semibold">{currency(payment.amount)}</p><StatusBadge status={payment.status} /></div></div>)}</CardContent></Card>
         <Card><CardHeader><CardTitle className="flex items-center gap-2"><FiBell className="text-amber-500" /> Recent activity</CardTitle></CardHeader><CardContent className="space-y-4">{loading ? <p className="text-sm text-slate-500">Loading activity…</p> : dashboard.notifications.length === 0 ? <div><p className="text-sm text-slate-500">You’re all caught up. No recent updates.</p><Button asChild variant="link" className="px-0"><Link to="/dashboard/notifications">Open notifications</Link></Button></div> : dashboard.notifications.slice(0, 5).map((item) => <div key={item._id || item.id} className="flex gap-3"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600" /><div><p className="text-sm font-medium text-slate-900">{item.title || item.category || "Account update"}</p><p className="text-sm text-slate-500">{item.message || item.description || "There is an update to your account."}</p><p className="mt-1 text-xs text-slate-400">{date(item.createdAt)}</p></div></div>)}</CardContent></Card>
       </div>
     </div>

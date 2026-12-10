@@ -3,7 +3,7 @@ import {
   FiUsers,
   FiLayers,
   FiAlertCircle,
-  FiDollarSign,
+  FiCreditCard,
   FiCheckCircle,
   FiActivity,
   FiLoader,
@@ -128,7 +128,7 @@ export default function AdminDashboard() {
           <KpiCard
             title="Revenue"
             value={formatCurrency(stats?.totalRevenue ?? 0)}
-            icon={<FiDollarSign />}
+            icon={<FiCreditCard />}
           />
           <KpiCard
             title="Policies"
@@ -312,7 +312,7 @@ function KpiCard({ title, value, icon }) {
 function formatCurrency(amount) {
   return new Intl.NumberFormat(undefined, {
     style: "currency",
-    currency: "USD",
+    currency: "ETB",
     maximumFractionDigits: 0,
   }).format(Number(amount) || 0);
 }

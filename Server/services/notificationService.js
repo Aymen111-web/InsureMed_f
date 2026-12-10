@@ -12,7 +12,7 @@ const TEMPLATES = {
   RISK_THRESHOLD_REACHED: {
     title: "High Risk Alert 🚩",
     message: (d) =>
-      `Attention: The system loss ratio has reached ${d.ratio}%. Total payouts are at $${d.payout}.`,
+      `Attention: The system loss ratio has reached ${d.ratio}%. Total payouts are at ETB ${d.payout}.`,
     priority: "high",
     category: "analytics",
   },
