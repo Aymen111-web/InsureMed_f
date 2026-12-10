@@ -7,7 +7,7 @@ import {
   FiArrowRight,
   FiArrowLeft,
   FiHeart,
-  FiDollarSign,
+  FiCreditCard,
   FiFileText,
   FiShield,
   FiChevronRight,
@@ -77,7 +77,7 @@ export default function ApplyPlan() {
     { id: 1, name: "Nominee", icon: <FiHeart /> },
     { id: 2, name: "Medical", icon: <FiShield /> },
     { id: 3, name: "Documents", icon: <FiFileText /> },
-    { id: 4, name: "Payment", icon: <FiDollarSign /> },
+    { id: 4, name: "Payment", icon: <FiCreditCard /> },
     { id: 5, name: "Review", icon: <FiCheckCircle /> },
   ];
 
@@ -196,12 +196,14 @@ export default function ApplyPlan() {
                   <div className="flex justify-between items-center py-2 border-b border-gray-100">
                     <span className="text-gray-600">Premium</span>
                     <span className="font-semibold text-green-600 text-lg">
-                      {plan.premium} / {plan.premiumFrequency}
+                      ETB {plan.premium} / {plan.premiumFrequency}
                     </span>
                   </div>
                   <div className="flex justify-between items-center py-2">
                     <span className="text-gray-600">Coverage</span>
-                    <span className="font-semibold">{plan.coverageAmount}</span>
+                    <span className="font-semibold">
+                      ETB {plan.coverageAmount?.toLocaleString?.() ?? plan.coverageAmount}
+                    </span>
                   </div>
                 </div>
               </CardContent>

@@ -29,7 +29,7 @@ const policySchema = new mongoose.Schema(
 
     // Financial info (important!)
     premium: { type: Number, required: true },
-    currency: { type: String, default: "USD" }, // or ETB
+    currency: { type: String, default: "ETB" }, // ETB
 
     // Plan snapshot (frozen at purchase time)
     planSnapshot: {

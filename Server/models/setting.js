@@ -4,7 +4,7 @@ const settingsSchema = new mongoose.Schema(
   {
     systemName: { type: String, default: "InsuTrack Pro" },
     contactEmail: { type: String, default: "admin@insutrack.com" },
-    currency: { type: String, default: "USD" },
+    currency: { type: String, default: "ETB" },
 
     // Financial Configuration
     globalTaxRate: { type: Number, default: 15 }, // in percentage

@@ -7,7 +7,7 @@ export const planSchema = z.object({
   coverageAmount: z.number().positive(),
   deductible: z.number().min(0),
 
-  currency: z.string().default("USD"),
+  currency: z.string().default("ETB"),
 
   premiumFrequency: z.enum(["monthly", "quarterly", "annually"]),
 

@@ -69,7 +69,7 @@ export default function CreatePlan() {
         .toLowerCase()
         .trim()
         .replace(/[^a-z0-9]+/g, "-"),
-      currency: "USD",
+      currency: "ETB",
       coverage:
         form.shortDescription || "Comprehensive health insurance coverage",
       premium: Number(form.premium),

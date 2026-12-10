@@ -160,7 +160,7 @@ export default function MyPolicies() {
                   </TableCell>
                   <TableCell>
                     <div className="text-sm font-semibold tabular-nums text-slate-900">
-                      ${policy.planId?.premium}
+                      ETB {policy.planId?.premium}
                     </div>
                     <div className="mt-0.5 text-xs capitalize text-slate-500">
                       {policy.planId?.premiumFrequency || "monthly"}
@@ -276,7 +276,7 @@ function RenewalModal({ policy, open, onClose, mutation }) {
               <div className="flex items-center justify-between border-t border-slate-200 pt-3">
                 <dt className="font-medium text-slate-700">Total Amount</dt>
                 <dd className="text-lg font-semibold tabular-nums text-slate-900">
-                  ${policy.planId?.premium}
+                  ETB {policy.planId?.premium}
                 </dd>
               </div>
             </dl>

@@ -28,7 +28,7 @@ import EditClaimModal from "@/components/modal/EditClaimModal";
 const formatCurrency = (amount) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: "ETB",
   }).format(amount || 0);
 
 const getStatusStyles = (status) => {

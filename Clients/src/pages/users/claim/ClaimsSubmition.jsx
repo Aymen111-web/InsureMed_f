@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Upload, Shield, DollarSign, Info, CheckCircle2 } from "lucide-react";
+import { Upload, Shield, Info, CheckCircle2 } from "lucide-react";
 import { claimService } from "@/services/claimService";
 
 export default function ClaimsSubmition() {
@@ -172,7 +172,9 @@ export default function ClaimsSubmition() {
                       Estimated Claim Amount
                     </Label>
                     <div className="relative">
-                      <DollarSign className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-slate-400" />
+                      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500">
+                        ETB
+                      </span>
                       <Input
                         id="amount"
                         name="amount"
@@ -180,7 +182,7 @@ export default function ClaimsSubmition() {
                         value={formData.amount}
                         onChange={handleChange}
                         placeholder="0.00"
-                        className={`${fieldClass} pl-10`}
+                        className={`${fieldClass} pl-12`}
                         required
                       />
                     </div>

@@ -51,10 +51,10 @@ export default function ViewPolicyApplication() {
               <strong>Plan:</strong> Health Basic
             </p>
             <p>
-              <strong>Premium:</strong> $45/month
+              <strong>Premium:</strong> ETB 45/month
             </p>
             <p>
-              <strong>Coverage:</strong> $5000
+              <strong>Coverage:</strong> ETB 5000
             </p>
           </div>
 

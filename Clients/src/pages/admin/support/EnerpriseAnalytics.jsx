@@ -4,7 +4,6 @@ import {
   FiUsers,
   FiPieChart,
   FiFilter,
-  FiDollarSign,
 } from "react-icons/fi";
 import {
   XAxis,
@@ -105,10 +104,10 @@ export default function EnterpriseAnalytics({ data }) {
         <Card className="rounded-xl border-slate-200 bg-white shadow-sm">
           <CardContent className="p-5">
             <p className="text-sm font-medium text-slate-500">Total Payout</p>
-            <div className="mt-1 flex items-center gap-1 text-slate-900">
-              <FiDollarSign className="text-red-500" size={20} />
+            <div className="mt-1 flex items-baseline gap-1.5 text-slate-900">
+              <span className="text-sm font-semibold text-red-500">ETB</span>
               <span className="text-2xl font-semibold tabular-nums">
-                {data?.totalPayout || 0}
+                {(data?.totalPayout || 0).toLocaleString()}
               </span>
             </div>
           </CardContent>

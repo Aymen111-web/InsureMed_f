@@ -14,7 +14,6 @@ import {
   Shield,
   CheckCircle,
   Users,
-  DollarSign,
   Building,
   UserCheck,
   GraduationCap,
@@ -157,11 +156,13 @@ function PlanRow({ plan, onApply, onDetails }) {
         <div>
           <div className="flex items-baseline gap-1">
             <span className="flex items-center text-2xl font-bold tabular-nums text-gray-900">
-              {plan.currency === "USD" ? (
-                <DollarSign className="-ml-1 h-5 w-5" />
-              ) : (
-                <span className="mr-1 text-base">{plan.currency}</span>
-              )}
+              <span className="mr-1 text-base">
+                {!plan.currency ||
+                plan.currency === "USD" ||
+                plan.currency === "ETB"
+                  ? "ETB"
+                  : plan.currency}
+              </span>
               {plan.premium || 0}
             </span>
             <span className="text-sm text-gray-500">

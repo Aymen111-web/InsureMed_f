@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from "framer-motion"; // Added Motion
 import {
   FileText,
   Calendar,
-  DollarSign,
+  Banknote,
   User,
   ShieldCheck,
   Info,
@@ -133,8 +133,8 @@ export default function EditClaimModal({ claim, open, onClose }) {
                     },
                     {
                       label: "Claimed Amount",
-                      value: `$${claim.amount?.toLocaleString()}`,
-                      icon: DollarSign,
+                      value: `ETB ${claim.amount?.toLocaleString()}`,
+                      icon: Banknote,
                       isAmount: true,
                     },
                   ].map((item, idx) => (

@@ -10,7 +10,6 @@ import {
   Heart,
   Star,
   Check,
-  DollarSign,
   ArrowLeft,
 } from "lucide-react";
 import { planService } from "@/services/planService";
@@ -226,11 +225,13 @@ export default function PlanDetail() {
           <p className="text-sm text-gray-600">Your premium would be</p>
           <p className="mt-1 flex items-baseline gap-1.5 font-serif text-gray-900">
             <span className="flex items-center text-5xl font-bold tabular-nums">
-              {plan.currency === "USD" ? (
-                <DollarSign className="-ml-1 h-9 w-9" />
-              ) : (
-                <span className="mr-1.5 text-3xl">{plan.currency}</span>
-              )}
+              <span className="mr-1.5 text-3xl">
+                {!plan.currency ||
+                plan.currency === "USD" ||
+                plan.currency === "ETB"
+                  ? "ETB"
+                  : plan.currency}
+              </span>
               {plan.premium}
             </span>
             <span className="text-lg text-gray-600">a {frequency}</span>

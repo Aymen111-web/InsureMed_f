@@ -85,7 +85,7 @@ const PolicyRow = memo(({ policy, isSelected, onToggle }) => (
     <TableCell>
       <p className="text-xs text-slate-500">Premium</p>
       <p className="text-sm font-semibold tabular-nums text-slate-900">
-        ${policy.premium}
+        ETB {policy.premium}
       </p>
     </TableCell>
 

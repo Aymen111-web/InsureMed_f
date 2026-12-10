@@ -58,7 +58,7 @@ export default function PaymentStep({
               <span className="font-semibold">Branch:</span> Main Branch
             </p>
             <p>
-              <span className="font-semibold">Amount:</span> {plan.premium} ETB
+              <span className="font-semibold">Amount:</span> ETB {plan.premium}
             </p>
           </div>
 

@@ -103,13 +103,13 @@ export default function UserApplicationDetailModal({
             >
               <Metric
                 label="Premium"
-                value={`$${app.planId?.premium}/${app.payment?.frequency}`}
+                value={`ETB ${app.planId?.premium}/${app.payment?.frequency}`}
               />
               <Metric
                 label="Coverage"
-                value={`$${app.planId?.coverageAmount?.toLocaleString()}`}
+                value={`ETB ${app.planId?.coverageAmount?.toLocaleString()}`}
               />
-              <Metric label="Deductible" value={`$${app.planId?.deductible}`} />
+              <Metric label="Deductible" value={`ETB ${app.planId?.deductible}`} />
             </motion.div>
           </div>
 

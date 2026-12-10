@@ -12,7 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { motion } from "framer-motion";
-import { FiShield, FiCalendar, FiDollarSign } from "react-icons/fi";
+import { FiShield, FiCalendar, FiCreditCard } from "react-icons/fi";
 
 export default function AdminPolicyActions({ policy }) {
   const [open, setOpen] = useState(false);
@@ -60,11 +60,11 @@ export default function AdminPolicyActions({ policy }) {
             {/* Overview */}
             <div className="grid md:grid-cols-3 gap-4">
               <div className="flex gap-3 items-start">
-                <FiDollarSign className="text-indigo-600 mt-1" />
+                <FiCreditCard className="text-indigo-600 mt-1" />
                 <div>
                   <p className="text-sm text-gray-500">Premium</p>
                   <p className="font-semibold">
-                    ${policy.premium || plan.premium} /{" "}
+                    ETB {policy.premium || plan.premium} /{" "}
                     {plan.premiumFrequency || "period"}
                   </p>
                 </div>
@@ -86,7 +86,9 @@ export default function AdminPolicyActions({ policy }) {
                 <div>
                   <p className="text-sm text-gray-500">Coverage Amount</p>
                   <p className="font-semibold">
-                    ${plan.coverageAmount?.toLocaleString() || "N/A"}
+                    {plan.coverageAmount
+                      ? `ETB ${plan.coverageAmount.toLocaleString()}`
+                      : "N/A"}
                   </p>
                 </div>
               </div>
@@ -108,7 +110,10 @@ export default function AdminPolicyActions({ policy }) {
                 <h4 className="font-semibold mb-2">Policy Information</h4>
                 <ul className="text-sm space-y-1 text-gray-700">
                   <li>Network Size: {plan.networkSize || "N/A"}</li>
-                  <li>Deductible: ${plan.deductible || "N/A"}</li>
+                  <li>
+                    Deductible:{" "}
+                    {plan.deductible ? `ETB ${plan.deductible}` : "N/A"}
+                  </li>
                   <li>
                     Claim Settlement:{" "}
                     {plan.claimSettlementRatio

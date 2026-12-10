@@ -6,7 +6,7 @@ export const planSchema = z.object({
   premium: z.coerce.number().min(0, "Premium must be positive"),
   coverageAmount: z.coerce.number().min(0, "Coverage must be positive"),
   deductible: z.coerce.number().default(500),
-  currency: z.string().default("USD"),
+  currency: z.string().default("ETB"),
   premiumFrequency: z.enum(["monthly", "quarterly", "annually"]),
   planType: z.string().default("individual"),
   category: z.string().default("Health Insurance"),

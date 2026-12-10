@@ -218,7 +218,11 @@ export default function PlansPreview() {
 
                     <div className="pt-4 border-t border-gray-100 flex items-baseline gap-1">
                       <span className="text-3xl font-bold text-gray-900">
-                        {plan.currency === "USD" ? "$" : plan.currency}
+                        {!plan.currency ||
+                        plan.currency === "USD" ||
+                        plan.currency === "ETB"
+                          ? "ETB "
+                          : `${plan.currency} `}
                         {plan.premium || 0}
                       </span>
                       <span className="text-gray-500 text-sm">

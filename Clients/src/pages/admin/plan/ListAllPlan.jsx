@@ -70,7 +70,7 @@ const VirtualTableRow = React.memo(
 
       <TableCell>
         <p className="text-sm font-semibold tabular-nums text-slate-900">
-          ${plan.premium}
+          ETB {plan.premium}
         </p>
         <p className="text-xs capitalize text-slate-500">
           {plan.premiumFrequency}
@@ -79,7 +79,7 @@ const VirtualTableRow = React.memo(
 
       <TableCell>
         <p className="text-sm font-medium tabular-nums text-slate-900">
-          ${plan.coverageAmount?.toLocaleString()}
+          ETB {plan.coverageAmount?.toLocaleString()}
         </p>
         <p className="text-xs text-slate-500">Coverage</p>
       </TableCell>
